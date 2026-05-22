@@ -1,10 +1,9 @@
 import os
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI  # type: ignore
+from fastapi.middleware.cors import CORSMiddleware  # type: ignore
 from contextlib import asynccontextmanager
 from database import init_db
 from routes import auth, chat, profile, roadmap, jobs, admin, resume
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -22,26 +21,27 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS — allow localhost for dev + deployed frontend URL from env
+# Allowed frontend origins
 allowed_origins = [
     "http://localhost:5173",
     "http://localhost:5174",
     "http://localhost:3000",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:5174",
+    "https://fantastic-space-adventure-5v7vvwv65792v9v7-5173.app.github.dev",
+    "https://fantastic-space-adventure-5v7vvwv65792v9v7-5173.app.github.dev/login"
 ]
 
-# Add the deployed frontend URL if set (e.g. https://careerai.vercel.app)
+# Add frontend URL from environment variable
 frontend_url = os.getenv("FRONTEND_URL")
+
 if frontend_url:
-    allowed_origins.append(frontend_url)
-    # Also allow with/without trailing slash
     allowed_origins.append(frontend_url.rstrip("/"))
 
+# CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
