@@ -199,3 +199,4 @@ After both are deployed, you need to tell each service about the other:
 # CareerAI---Career-Guidance-System
  CareerAI is an AI-powered career guidance system that helps users choose suitable career paths based on their skills, interests, and goals. It provides personalized career recommendations, skill development suggestions, and insights into job trends and future opportunities.
 >>>>>>> 066a1f9e6ef4cb871663dfddbb347b99ed370366
+
