@@ -30,8 +30,10 @@ allowed_origins = [
     "http://127.0.0.1:5174",
     "https://fantastic-space-adventure-5v7vvwv65792v9v7-5173.app.github.dev",
     "https://fantastic-space-adventure-5v7vvwv65792v9v7-5173.app.github.dev/login",
-    "https://careerai-career-guidance.vercel.app"
-
+    "https://careerai-career-guidance.vercel.app",
+    "https://careerai-career-guidance-git-main-unnatitiwari-ctrls-projects.vercel.app",
+    "https://careerai-career-guidance-74rieke2t-unnatitiwari-ctrls-projects.vercel.app"
+    
 ]
 
 # Add frontend URL from environment variable
